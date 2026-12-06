@@ -1,0 +1,14 @@
+# actor-kit
+
+> Work-stealing actor runtime: OTP supervision trees, crossbeam work-stealing, bounded backpressure. Part of the WyattAu estate: https://wyattsnotes.wyattau.com
+
+## Crates
+
+- [actor-kit](https://docs.rs/actor-kit): v0.2.7, Work-stealing actor runtime: OTP supervision trees, crossbeam work-stealing, bounded backpressure
+
+## Docs
+
+- [actor-kit site](https://actor-kit.wyattau.com/)
+- [Source](https://github.com/WyattAu/actor-kit)
+- [Wyatt's Notes hub](https://wyattsnotes.wyattau.com/)
+- [Estate tools](https://tools.wyattau.com/)
