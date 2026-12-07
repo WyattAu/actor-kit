@@ -18,6 +18,11 @@ ignore = [
     # iai-callgrind-macros <- iai-callgrind. No safe upgrade available.
     # TODO: drop when iai-callgrind migrates to a maintained diagnostics crate.
     "RUSTSEC-2026-0173",
+  # pin-utils unmaintained (archived by rust-lang 2026-10; all versions,
+  # patched = []). Enters exclusively via loom (dev-dependency, test
+  # scheduler only — never ships in the published library). Owner: WyattAu
+  # estate ops (expires 2027-03-04).
+  "RUSTSEC-2026-0441",
 ]
 
 [licenses]
