@@ -3,6 +3,7 @@
 //! Provides O(1) lookup by ID and name with state tracking.
 
 use dashmap::DashMap;
+use hash_fast::FastHashBuilder;
 use parking_lot::RwLock;
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -79,7 +80,7 @@ pub struct ActorRegistry {
     /// Actors by ID (lock-free concurrent map)
     by_id: DashMap<ActorId, Arc<ActorEntry>>,
     /// Name to ID mapping
-    by_name: RwLock<HashMap<String, ActorId>>,
+    by_name: RwLock<HashMap<String, ActorId, FastHashBuilder>>,
     /// Default mailbox config
     mailbox_config: MailboxConfig,
 }
@@ -89,7 +90,7 @@ impl ActorRegistry {
     pub fn new() -> Self {
         Self {
             by_id: DashMap::new(),
-            by_name: RwLock::new(HashMap::new()),
+            by_name: RwLock::new(HashMap::with_hasher(FastHashBuilder)),
             mailbox_config: MailboxConfig::default(),
         }
     }
@@ -98,7 +99,7 @@ impl ActorRegistry {
     pub fn with_mailbox_config(config: MailboxConfig) -> Self {
         Self {
             by_id: DashMap::new(),
-            by_name: RwLock::new(HashMap::new()),
+            by_name: RwLock::new(HashMap::with_hasher(FastHashBuilder)),
             mailbox_config: config,
         }
     }

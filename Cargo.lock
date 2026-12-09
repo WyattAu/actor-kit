@@ -13,6 +13,7 @@ dependencies = [
  "crossbeam-queue",
  "dashmap",
  "futures",
+ "hash-fast",
  "iai-callgrind",
  "loom",
  "parking_lot",
@@ -499,6 +500,12 @@ dependencies = [
  "crunchy",
  "zerocopy",
 ]
+
+[[package]]
+name = "hash-fast"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ec5ca97a9a7fe833d34aedfb0b114dafa0ac5adf13185359e59c8e3fffd7cd3b"
 
 [[package]]
 name = "hashbrown"

@@ -68,6 +68,8 @@ use std::collections::HashMap;
 use std::sync::Arc;
 use std::time::Duration;
 
+use hash_fast::FastHashBuilder;
+
 use async_trait::async_trait;
 use parking_lot::RwLock;
 use serde::de::DeserializeOwned;
@@ -568,18 +570,19 @@ type HandlerEntry = Box<dyn ErasedHandler>;
 ///
 /// Maps message type names to their handlers for dispatching incoming requests.
 pub struct RpcRegistry {
-    /// Handlers indexed by type name
-    handlers: RwLock<HashMap<String, HandlerEntry>>,
+    /// Handlers indexed by type name (fast hasher: lookup on every
+    /// dispatch; audit 2026-12-09)
+    handlers: RwLock<HashMap<String, HandlerEntry, FastHashBuilder>>,
     /// Type name to TypeId mapping for type-safe registration
-    type_ids: RwLock<HashMap<String, TypeId>>,
+    type_ids: RwLock<HashMap<String, TypeId, FastHashBuilder>>,
 }
 
 impl RpcRegistry {
     /// Create a new RPC registry.
     pub fn new() -> Self {
         Self {
-            handlers: RwLock::new(HashMap::new()),
-            type_ids: RwLock::new(HashMap::new()),
+            handlers: RwLock::new(HashMap::with_hasher(FastHashBuilder)),
+            type_ids: RwLock::new(HashMap::with_hasher(FastHashBuilder)),
         }
     }
 
