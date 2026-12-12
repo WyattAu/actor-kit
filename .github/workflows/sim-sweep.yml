@@ -8,6 +8,9 @@ on:
         description: "Number of simulation seeds to sweep"
         required: false
         default: "10000"
+permissions:
+  contents: read
+
 jobs:
   sweep:
     runs-on: ubuntu-latest
