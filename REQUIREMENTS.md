@@ -28,4 +28,13 @@ Scope: OTP-style actor runtime; work-stealing scheduler, supervision trees, boun
 | REQ-AK-900 | All fallible public APIs return typed errors; production `unwrap`/`expect` is denied or explicitly justified with an invariant comment | MUST |
 | REQ-AK-901 | Public items carry doc comments with runnable examples where practical | SHOULD |
 
+## IO lane
+
+Declared per the io-lanes contract (2026-12-13). Lanes: `native-only`,
+`io_uring`, `both` (IO behind a trait), `wasm` (pure logic, stdio, clock, fs).
+
+| Crate | Lane | Reason |
+|-------|------|--------|
+| actor-kit | native-only | Actor runtime and RPC path depend on the tokio runtime (`spawn`, `time`); no wasm target is supported. |
+
 Reviewed: 2026-09-11
