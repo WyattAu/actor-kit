@@ -106,3 +106,8 @@ unexpected_cfgs = { level = "warn", check-cfg = ['cfg(loom)'] }
 
 [package.metadata.layers]
 tier = "L2"
+
+# uuid v4 needs a randomness source on wasm32-unknown-unknown: the `js`
+# feature is the documented one (WASI uses getrandom natively).
+[target.'cfg(all(target_family = "wasm", target_os = "unknown"))'.dependencies]
+uuid = { version = "1", features = ["js"] }
