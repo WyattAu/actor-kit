@@ -134,6 +134,12 @@ impl SchedulerConfig {
 /// pins the counters to their own line per instance. Each instance has a
 /// single writer (the owning worker); `stats()` readers tolerate the
 /// slightly larger footprint.
+///
+/// Documented exception (CL-A / CL-9) for the three fields below: inside
+/// one instance they are all written by the same thread (the owning
+/// worker), so separating them would add footprint without removing a
+/// cross-thread invalidation. The cross-worker case is already closed by
+/// the allocation-level alignment above (CL-5).
 #[derive(Debug, Default)]
 #[repr(align(64))]
 struct WorkerStats {
@@ -160,8 +166,13 @@ pub struct ActorScheduler {
     /// Worker thread handles
     worker_handles: Mutex<Vec<JoinHandle<()>>>,
     /// Running flag
+    ///
+    /// Documented exception (CL-A): this field is an `Arc` handle, never
+    /// written after construction. The `AtomicBool` the workers poll lives
+    /// in the `Arc`'s own heap allocation, not next to `total_actors`; the
+    /// checker only sees the type name. No in-struct false sharing exists.
     running: Arc<AtomicBool>,
-    /// Total actors spawned
+    /// Total actors spawned (the only mutable atomic in this struct)
     total_actors: AtomicU64,
     /// Per-worker statistics
     worker_stats: Vec<Arc<WorkerStats>>,

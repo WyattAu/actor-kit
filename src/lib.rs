@@ -82,6 +82,8 @@ pub mod error;
 mod executor;
 mod handle;
 mod mailbox;
+#[cfg(feature = "unsafe-pool")]
+mod padding;
 // Loom model double of the mailbox protocol — compiled only under
 // `--cfg loom` (see the module docs for what is modeled vs trusted).
 #[cfg(loom)]

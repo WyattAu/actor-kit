@@ -59,6 +59,8 @@ use std::alloc::Layout;
 use std::ptr::NonNull;
 use std::sync::atomic::{AtomicU64, Ordering};
 
+use crate::padding::Padded;
+
 const DEFAULT_ARENA_SIZE: usize = 8 * 1024;
 const DEFAULT_PAGE_SIZE: usize = 64;
 const DEFAULT_MAX_POOLS: usize = 1024;
@@ -193,8 +195,18 @@ struct BumpAllocatorInner {
     arena_size: usize,
     bump_offset: usize,
     freed_list: Mutex<*mut FreeBlock>,
-    total_allocated: AtomicU64,
-    total_freed: AtomicU64,
+    /// Bytes handed out. Written by borrower threads under the outer
+    /// `BumpAllocator` mutex; padded away from `total_freed`, which is
+    /// written by dropper threads holding only `freed_list` (a different
+    /// lock), so the two counters really are independently written
+    /// (CL-4). 64 B each instead of 8 B, once per pool.
+    total_allocated: Padded<AtomicU64>,
+    /// Bytes returned by `MemoryBlock::drop`, under `freed_list`'s lock.
+    /// Padded: see `total_allocated`.
+    total_freed: Padded<AtomicU64>,
+    /// Documented exception (CL-A / CL-9): initialized to 1 and never
+    /// written again — `stats()` only loads it. No second writer exists,
+    /// so there is nothing to false-share it with.
     active_pools: AtomicU64,
     _config: MemoryPoolConfig,
 }
@@ -214,8 +226,8 @@ impl BumpAllocatorInner {
                     arena_size: size,
                     bump_offset: 0,
                     freed_list: Mutex::new(std::ptr::null_mut()),
-                    total_allocated: AtomicU64::new(0),
-                    total_freed: AtomicU64::new(0),
+                    total_allocated: Padded(AtomicU64::new(0)),
+                    total_freed: Padded(AtomicU64::new(0)),
                     active_pools: AtomicU64::new(1),
                     _config: config,
                 },
@@ -232,8 +244,8 @@ impl BumpAllocatorInner {
             arena_size: 0,
             bump_offset: 0,
             freed_list: Mutex::new(std::ptr::null_mut()),
-            total_allocated: AtomicU64::new(0),
-            total_freed: AtomicU64::new(0),
+            total_allocated: Padded(AtomicU64::new(0)),
+            total_freed: Padded(AtomicU64::new(0)),
             active_pools: AtomicU64::new(1),
             _config: MemoryPoolConfig::default(),
         }

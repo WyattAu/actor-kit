@@ -44,6 +44,11 @@ struct ActorEntry {
     /// Actor mailbox
     mailbox: Arc<Mailbox>,
     /// Number of messages processed
+    ///
+    /// Documented exception (CL-A / CL-9): `record_processed` writes
+    /// `processed` and `last_active` together, on the caller's thread, in
+    /// one function; readers only load them. Same-thread writes gain
+    /// nothing from separation.
     processed: std::sync::atomic::AtomicU64,
     /// Last activity timestamp
     last_active: std::sync::atomic::AtomicI64,

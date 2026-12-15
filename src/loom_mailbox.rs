@@ -106,8 +106,13 @@ pub struct LoomMailbox {
     /// Remaining send permits (double of the Semaphore's available permits).
     permits: Mutex<usize>,
     /// Crate-owned size accounting — identical field, identical orderings.
+    /// Documented exception (CL-A / CL-11): this is a loom model double,
+    /// compiled only under `--cfg loom`; loom explores interleavings of the
+    /// protocol, not cache coherence, so padding cannot change a single
+    /// explored execution. It mirrors the real `Mailbox` field order.
     size: AtomicUsize,
-    /// Crate-owned backpressure latch — identical field, identical orderings.
+    /// Crate-owned backpressure latch — identical field, identical
+    /// orderings. Same loom-model exception as `size`.
     backpressure: AtomicBool,
     capacity: usize,
     backpressure_count: usize,
