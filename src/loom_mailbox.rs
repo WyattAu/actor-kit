@@ -453,10 +453,10 @@ pub fn model_broken_recv_loses_wakeup() {
     });
 }
 
-// Thin lib-target wrappers so the shared rust-kit loom job
-// (`cargo test --release --lib -- --test-threads=1 loom`) exercises the
-// models; tests/loom_mailbox.rs runs the same models via the integration
-// target with the canonical local command.
+// Thin lib-target wrappers exercising the models on the lib target
+// (canonical local run: `cargo test --release --features loom --
+// --test-threads=1 loom`); CI's shared rust-kit loom job selects the
+// integration target, which runs the same models via tests/loom_mailbox.rs.
 #[cfg(all(test, loom))]
 mod loom_tests {
     use super::*;
