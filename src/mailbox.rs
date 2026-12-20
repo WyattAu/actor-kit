@@ -18,6 +18,7 @@ use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::Arc;
 use tokio::sync::{Notify, Semaphore};
 
+use crate::padding::Padded;
 use crate::Error;
 use crate::{ActorId, Message, Priority};
 
@@ -69,11 +70,29 @@ pub struct Mailbox {
     /// Lock-free message queue
     queue: ArrayQueue<Message>,
     /// Current queue size
-    size: AtomicUsize,
+    ///
+    /// Cache-line isolation (CACHELINE-STANDARD CL-4): `size` and
+    /// `backpressure` below are independently written hot atomics. Every
+    /// `send` does `size.fetch_add` and may `backpressure.store(true)`;
+    /// the receiving side does `size.fetch_sub` and
+    /// `backpressure.store(false)`, so sender and receiver traffic
+    /// serializes on one line: the two fields sit within ~40 bytes of
+    /// each other here, inside one `Arc<Mailbox>` allocation. The
+    /// checker's CL-A adjacency scan does not see this pair (the
+    /// non-atomic `semaphore` field sits between them); triaged by hand
+    /// from the loom-double exception in `src/loom_mailbox.rs`, whose
+    /// adjacent pair mirrors these fields. Each is padded to its own
+    /// 64-byte line (CL-1: 64 B on x86_64 and aarch64). Cost: 64 B per
+    /// field instead of 8/1, once per actor mailbox at registration, not
+    /// per message (CL-7's cost-where-paid rule).
+    size: Padded<AtomicUsize>,
     /// Semaphore for bounded capacity
     semaphore: Arc<Semaphore>,
     /// Whether the mailbox is in backpressure state
-    backpressure: AtomicBool,
+    ///
+    /// Same sharing scenario as `size` above (senders store `true`,
+    /// the receiving side stores `false`); padded for the same reason.
+    backpressure: Padded<AtomicBool>,
     /// Lock-free critical priority queue
     critical_queue: ArrayQueue<Message>,
     /// Notify waiters when a message is enqueued
@@ -88,9 +107,9 @@ impl Mailbox {
             actor_id,
             config,
             queue: ArrayQueue::new(capacity),
-            size: AtomicUsize::new(0),
+            size: Padded(AtomicUsize::new(0)),
             semaphore: Arc::new(Semaphore::new(capacity)),
-            backpressure: AtomicBool::new(false),
+            backpressure: Padded(AtomicBool::new(false)),
             critical_queue: ArrayQueue::new(capacity),
             notify: Arc::new(Notify::new()),
         }

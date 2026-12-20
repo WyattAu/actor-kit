@@ -82,7 +82,8 @@ pub mod error;
 mod executor;
 mod handle;
 mod mailbox;
-#[cfg(feature = "unsafe-pool")]
+// Crate-private cacheline padding type (CACHELINE-STANDARD CL-3/CL-4):
+// used by memory_pool (under `unsafe-pool`) and mailbox (always).
 mod padding;
 // Loom model double of the mailbox protocol — compiled only under
 // `--cfg loom` (see the module docs for what is modeled vs trusted).

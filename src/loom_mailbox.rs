@@ -109,7 +109,9 @@ pub struct LoomMailbox {
     /// Documented exception (CL-A / CL-11): this is a loom model double,
     /// compiled only under `--cfg loom`; loom explores interleavings of the
     /// protocol, not cache coherence, so padding cannot change a single
-    /// explored execution. It mirrors the real `Mailbox` field order.
+    /// explored execution. It mirrors the real `Mailbox` field order (the
+    /// real fields are `Padded` since the batch-4 burn-down; the double
+    /// stays unpadded because loom cannot observe layout).
     size: AtomicUsize,
     /// Crate-owned backpressure latch — identical field, identical
     /// orderings. Same loom-model exception as `size`.
