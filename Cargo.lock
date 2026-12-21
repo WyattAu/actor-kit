@@ -61,6 +61,8 @@ checksum = "940b3a0ca603d1eade50a4846a2afffd5ef57a9feac2c0e2ec2e14f9ead76000"
 [[package]]
 name = "archive-kit"
 version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2bb85557eeb980eee8a3bd438b1a183d4e0cc48617f70d6a8055ef648e2b338c"
 dependencies = [
  "archive-macros",
  "zerocopy",
@@ -69,6 +71,8 @@ dependencies = [
 [[package]]
 name = "archive-macros"
 version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0999d7a7f41cc274720d406ca7a8466818b979ad3644e93eac2d2ca5427ab1ef"
 dependencies = [
  "proc-macro2",
  "quote",
