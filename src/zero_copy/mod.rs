@@ -1,4 +1,4 @@
-//! Zero-Copy Message Path via rkyv
+//! Zero-Copy Message Path via archive-kit
 //!
 //! Provides zero-copy serialization/deserialization for inter-actor messaging
 //! on the same node, avoiding the allocation overhead of the postcard (CBOR)
@@ -7,12 +7,12 @@
 //! # Usage
 //!
 //! ```ignore
-//! use actor_kit::zero_copy::{encode_rkyv, decode_rkyv};
+//! use actor_kit::zero_copy::{encode, decode};
 //!
 //! let value = MyMessage { id: 42, data: vec![1, 2, 3] };
-//! let bytes = encode_rkyv(&value)?;
-//! let restored: MyMessage = decode_rkyv(&bytes)?;
+//! let bytes = encode(&value)?;
+//! let restored: MyMessage = decode(&bytes)?;
 //! ```
 
-mod rkyv_impl;
-pub use rkyv_impl::*;
+mod archive_impl;
+pub use archive_impl::*;
