@@ -16,7 +16,7 @@
 
 use std::marker::PhantomData;
 
-use archive_kit::{ArchiveView, Layout, read_archive, read_view, write_archive_owned};
+use archive_kit::{read_archive, read_view, write_archive_owned, ArchiveView, Layout};
 
 use crate::error::{Error, Result};
 
@@ -290,7 +290,8 @@ mod tests {
     fn zero_copy_message_from_bytes_roundtrip() {
         let original = simple();
         let bytes = encode(&original).expect("encode");
-        let msg: ZeroCopyMessage<SimpleMessage> = ZeroCopyMessage::from_bytes(bytes).expect("from_bytes");
+        let msg: ZeroCopyMessage<SimpleMessage> =
+            ZeroCopyMessage::from_bytes(bytes).expect("from_bytes");
         let restored: SimpleMessage = msg.decode().expect("decode");
         assert_eq!(restored, original);
     }
