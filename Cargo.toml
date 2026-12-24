@@ -111,3 +111,6 @@ tier = "L2"
 # feature is the documented one (WASI uses getrandom natively).
 [target.'cfg(all(target_family = "wasm", target_os = "unknown"))'.dependencies]
 uuid = { version = "1", features = ["js"] }
+
+[profile.test]
+overflow-checks = true
