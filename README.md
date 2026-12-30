@@ -22,7 +22,7 @@ actor-kit = "0.1"
 <table>
 <tr><th>metric</th><th>value</th><th>Δ</th></tr>
 <tr><td>cargo.version.published</td><td>0.2.7</td><td></td></tr>
-<tr><td>downloads</td><td>2,109</td><td><sub>↑</sub></td></tr>
+<tr><td>downloads</td><td>2,163</td><td><sub>↑</sub></td></tr>
 <tr><td>crate_count</td><td>1</td><td><sub>=</sub></td></tr>
 <tr><td>ci.pass_rate.30d</td><td>66.7 %</td><td><sub>↑</sub></td></tr>
 <tr><td>ci.runs_completed.30d</td><td>60</td><td><sub>=</sub></td></tr>
@@ -59,7 +59,7 @@ actor-kit = "0.1"
 
 | Crate | Version | Downloads | Stars | Issues | MSRV | Deps | wasm | no_std |
 |---|---|---|---|---|---|---|---|---|
-| actor-kit | 0.2.7 | 2109 | 0 | 4 | n/a | 15 | false | false |
+| actor-kit | 0.2.7 | 2163 | 0 | 4 | n/a | 15 | false | false |
 </details>
 
 ```mermaid
@@ -84,7 +84,7 @@ xychart-beta
 
 | Crate | Version | Downloads | Stars | Issues | MSRV | Deps | wasm | no_std |
 |---|---|---|---|---|---|---|---|---|
-| actor-kit | 0.2.7 | 2109 | 0 | 4 | n/a | 15 | false | false |
+| actor-kit | 0.2.7 | 2163 | 0 | 4 | n/a | 15 | false | false |
 </details>
 <!-- estate-metrics managed: end -->
 

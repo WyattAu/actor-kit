@@ -1,7 +1,7 @@
 {
   "data": {
-    "collected_at": "2026-12-30T05:04:10Z",
-    "commit": "d2a6a8c",
+    "collected_at": "2026-12-30T18:48:04Z",
+    "commit": "9d1a54b",
     "families": {
       "bench": {
         "data": {
@@ -11,14 +11,14 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.bench",
-        "updated_at": "2026-12-30T05:04:07Z",
+        "updated_at": "2026-12-30T18:48:02Z",
         "ver": 1
       },
       "cargo": {
         "data": {
           "crate": "actor-kit",
-          "downloads": 2109,
-          "downloads_recent": 2014,
+          "downloads": 2163,
+          "downloads_recent": 2068,
           "source": "https://crates.io/crates/actor-kit",
           "status": "ok",
           "version_local": "0.2.7",
@@ -27,7 +27,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.cargo",
-        "updated_at": "2026-12-30T05:04:01Z",
+        "updated_at": "2026-12-30T18:47:58Z",
         "ver": 1
       },
       "ci": {
@@ -46,7 +46,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.ci",
-        "updated_at": "2026-12-30T05:04:03Z",
+        "updated_at": "2026-12-30T18:48:00Z",
         "ver": 1
       },
       "code": {
@@ -63,7 +63,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.code",
-        "updated_at": "2026-12-30T05:04:07Z",
+        "updated_at": "2026-12-30T18:48:01Z",
         "ver": 1
       },
       "competitors": {
@@ -72,7 +72,7 @@
             {
               "crate": "actor-kit",
               "direct_deps": 15,
-              "downloads": 2109,
+              "downloads": 2163,
               "github": "WyattAu/actor-kit",
               "license": "MIT",
               "msrv": "n/a",
@@ -89,7 +89,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.competitors",
-        "updated_at": "2026-12-30T05:04:07Z",
+        "updated_at": "2026-12-30T18:48:02Z",
         "ver": 1
       },
       "docs": {
@@ -103,12 +103,12 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.docs",
-        "updated_at": "2026-12-30T05:04:07Z",
+        "updated_at": "2026-12-30T18:48:02Z",
         "ver": 1
       },
       "git": {
         "data": {
-          "commits_90d": 34,
+          "commits_90d": 37,
           "contributors": 6,
           "last_commit_age_days": 0,
           "source": "git log/shortlog/tag",
@@ -117,7 +117,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.git",
-        "updated_at": "2026-12-30T05:04:07Z",
+        "updated_at": "2026-12-30T18:48:02Z",
         "ver": 1
       },
       "graph": {
@@ -148,7 +148,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.graph",
-        "updated_at": "2026-12-30T05:04:07Z",
+        "updated_at": "2026-12-30T18:48:02Z",
         "ver": 1
       },
       "platform": {
@@ -167,7 +167,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.platform",
-        "updated_at": "2026-12-30T05:04:07Z",
+        "updated_at": "2026-12-30T18:48:01Z",
         "ver": 1
       },
       "progress": {
@@ -183,7 +183,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.progress",
-        "updated_at": "2026-12-30T05:04:08Z",
+        "updated_at": "2026-12-30T18:48:02Z",
         "ver": 1
       },
       "secrets": {
@@ -195,7 +195,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.secrets",
-        "updated_at": "2026-12-30T05:04:09Z",
+        "updated_at": "2026-12-30T18:48:03Z",
         "ver": 1
       },
       "security": {
@@ -209,7 +209,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.security",
-        "updated_at": "2026-12-30T05:04:07Z",
+        "updated_at": "2026-12-30T18:48:01Z",
         "ver": 1
       },
       "size": {
@@ -219,7 +219,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.size",
-        "updated_at": "2026-12-30T05:04:07Z",
+        "updated_at": "2026-12-30T18:48:02Z",
         "ver": 1
       }
     },
@@ -438,7 +438,7 @@
         "name": "cargo.downloads",
         "source": "https://crates.io/crates/actor-kit",
         "unit": "count",
-        "value": 2109
+        "value": 2163
       },
       {
         "label": "measured",
@@ -572,6 +572,6 @@
   },
   "fmt": "estate.data",
   "kind": "estate.metrics.snapshot",
-  "updated_at": "2026-12-30T05:04:10Z",
+  "updated_at": "2026-12-30T18:48:04Z",
   "ver": 1
 }
