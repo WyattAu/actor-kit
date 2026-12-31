@@ -61,7 +61,7 @@ use std::sync::atomic::{AtomicU64, Ordering};
 
 use crate::padding::Padded;
 
-const DEFAULT_ARENA_SIZE: usize = 8 * 1024;
+const DEFAULT_ARENA_SIZE: usize = 8 * units::bytes::KIB as usize;
 const DEFAULT_PAGE_SIZE: usize = 64;
 const DEFAULT_MAX_POOLS: usize = 1024;
 const MIN_BLOCK_SIZE: usize = 16;
